@@ -139,7 +139,7 @@ The hook needs the coordinating session open with the plugin's hooks on. It cann
 
 A worker's own report is saved by the plugin's Stop hook in the worker's session. In a worker session where none of the plugin's hooks has run (a Claude app that does not run them), the worker's own `pm.py finish` or `pm.py hold` is taken as the end of its turn a minute later: the news then says the item was finished, or gives the question as the board has it, and that the worker's own last message is in its session.
 
-Setup asks you these, and the coordinator asks before the first worker starts for any that worker needs; neither ever picks one. The worker's and the validator's questions have the same shape (model, then effort), the same options (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`, or another exact version; `low`, `medium`, `high`, `xhigh`, `max`) and the same default (`claude-sonnet-5-5`, `medium`), which is used only when you say so. `pm.py defaults` shows what is recorded, and `pm.py defaults --setup` lists every question still open, worded as it is asked:
+Setup asks you these, and the coordinator asks before the first worker starts for any that worker needs; neither ever picks one. The worker's and the validator's questions have the same shape (model, then effort), the same options (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`, or another exact version; `low`, `medium`, `high`, `xhigh`, `max`) and the same default (`claude-opus-5-5`, `medium`), which is used only when you say so. `pm.py defaults` shows what is recorded, and `pm.py defaults --setup` lists every question still open, worded as it is asked:
 
 | Choice | Asked by | Stored | Change it with |
 | --- | --- | --- | --- |

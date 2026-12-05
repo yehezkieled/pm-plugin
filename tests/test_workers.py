@@ -208,7 +208,7 @@ class WorkerSessionTests(unittest.TestCase):
     def test_setup_asks_the_worker_and_the_validator_the_same_question(self):
         asked = self.cli("defaults", "--setup").stdout
         questions = [line.split(". ", 1)[1] for line in asked.splitlines() if line[:1].isdigit()]
-        models = ("claude-opus-5-5, claude-sonnet-5-5 (default), claude-haiku-5-5, claude-fable-5-2, or another exact version.")
+        models = ("claude-opus-5-5 (default), claude-sonnet-5-5, claude-haiku-5-5, claude-fable-5-2, or another exact version.")
         efforts = "low, medium (default), high, xhigh, max."
         self.assertEqual(questions[0], f"Worker sessions, model: {models}")
         self.assertEqual(questions[1], f"Worker sessions, effort: {efforts}")
