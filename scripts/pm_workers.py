@@ -66,7 +66,7 @@ MODEL_FAMILIES = ("fable", "opus", "sonnet", "haiku")
 MODEL_ALIASES = MODEL_FAMILIES + ("best", "default", "opusplan")
 # The setup question offers the same exact versions and efforts, with the same default, for workers and validators.
 MODEL_OPTIONS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-2")
-DEFAULT_MODEL, DEFAULT_EFFORT = "claude-sonnet-5-5", "medium"
+DEFAULT_MODEL, DEFAULT_EFFORT = "claude-opus-5-5", "medium"
 NOT_VALIDATED = "Validation: not run: the validator is off for this project."  # what finish records in a Done item
 # Tools that schedule a later turn of the same session. A worker's turn ends with its report, so it never gets them.
 SCHEDULING_TOOLS = ("ScheduleWakeup", "CronCreate")
