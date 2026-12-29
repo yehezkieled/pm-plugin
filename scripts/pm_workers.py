@@ -797,7 +797,7 @@ def close_session(root: Path, state: dict) -> str:
         return ""
     entry = session_entry(sessions_listed(root), state)
     if running(entry) or (state.get("session") and listener_fresh(root, state["item"])):
-        return "is still open"
+        return "its session is still open"
     return ""
 
 
@@ -819,7 +819,7 @@ def refuse_second_session(root: Path, item_id: str, fresh: bool) -> dict | None:
         close_it = ("close it in the Claude app first" if existing["started_by"] == APP else
                     "close it in its open terminal session first" if existing["started_by"] == HANDOVER else
                     f"run `pm.py worker stop {item_id}` first")
-        raise ValueError(f"Worker session {session} {still_open}; {close_it}.")
+        raise ValueError(f"Worker session {session} is still open; {close_it}.")
     for file in (mail_path(root, item_id), listening_path(root, item_id)):
         try:
             file.unlink()
